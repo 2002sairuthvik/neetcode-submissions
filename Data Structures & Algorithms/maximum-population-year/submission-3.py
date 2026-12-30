@@ -1,0 +1,26 @@
+class Solution:
+    def maximumPopulation(self, logs: List[List[int]]) -> int:
+        # birth_yr={br:1 for br,dr in logs}
+        # death_yr={dr:1 for br,dr in logs}
+        logs.sort(key=lambda x:x[0])
+        birth_yr={logs[0][0]:1}
+        death_yr={logs[0][1]}
+        min_heap=[(-birth_yr[logs[0][0]],logs[0][0])]
+        for i in range(1,len(logs)):
+            br,dr=logs[i][0],logs[i][1]
+            prev_dr=logs[i-1][1]
+            prev_br=logs[i-1][0]
+            if br<prev_dr :
+                if (br not in death_yr) or (br in birth_yr):
+                    birth_yr[br]=birth_yr[prev_br]+1
+                else:
+                    birth_yr[br]=birth_yr[prev_br]
+            else:
+                birth_yr[br]=birth_yr[prev_br]
+            heapq.heappush(min_heap,(-birth_yr[br],br))
+        return min_heap[0][-1]
+                    
+
+            
+
+
